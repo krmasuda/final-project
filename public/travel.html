@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行プラン作成</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="travel.css">
+</head>
+<body class="travel-page">
+    <div class="container travel-shell">
+        <div class="header travel-header">
+            <h1>旅行プラン作成</h1>
+        </div>
+
+        <main class="travel-workspace">
+            <section class="planner-panel">
+                <h2>条件</h2>
+                <div class="form-group">
+                    <label for="destination">目的地</label>
+                    <input type="text" id="destination" placeholder="例: 京都" value="京都">
+                </div>
+
+                <div class="form-group">
+                    <label for="origin">出発地</label>
+                    <input type="text" id="origin" placeholder="例: 東京" value="東京">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="days">日数</label>
+                        <input type="number" id="days" min="1" max="7" value="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="people">人数</label>
+                        <input type="number" id="people" min="1" max="10" value="2">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">予算感</label>
+                    <select id="budget">
+                        <option value="節約">節約</option>
+                        <option value="標準" selected>標準</option>
+                        <option value="少し贅沢">少し贅沢</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="style">旅行スタイル</label>
+                    <select id="style">
+                        <option value="定番観光" selected>定番観光</option>
+                        <option value="グルメ重視">グルメ重視</option>
+                        <option value="ゆったり">ゆったり</option>
+                        <option value="アクティブ">アクティブ</option>
+                        <option value="家族向け">家族向け</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="interests">興味・優先したいこと</label>
+                    <textarea id="interests" placeholder="例: 寺社、写真、地元グルメ、温泉">寺社、街歩き、地元グルメ</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="constraints">避けたいこと・配慮事項</label>
+                    <textarea id="constraints" placeholder="例: 長距離徒歩を避けたい、朝は遅め、雨でも楽しめる">詰め込みすぎない</textarea>
+                </div>
+
+                <button class="btn" id="generateBtn" onclick="generatePlan()">プランを作成</button>
+            </section>
+
+            <section class="plan-panel">
+                <h2>プラン</h2>
+                <div class="plan-summary" id="planSummary"></div>
+                <div class="empty-state" id="emptyState">条件を入力してプランを作成してください。</div>
+                <div id="planResult"></div>
+            </section>
+        </main>
+
+        <div class="loading" id="loading">旅行プランを作成中...</div>
+    </div>
+
+    <script>
+        async function generatePlan() {
+            const requestBody = {
+                app: 'travel',
+                title: '旅行プラン',
+                destination: getValue('destination'),
+                origin: getValue('origin'),
+                days: Number(getValue('days')),
+                people: Number(getValue('people')),
+                budget: getValue('budget'),
+                style: getValue('style'),
+                interests: getValue('interests'),
+                constraints: getValue('constraints') || '特になし'
+            };
+
+            if (!requestBody.destination || !requestBody.origin || requestBody.days < 1 || requestBody.people < 1) {
+                alert('目的地、出発地、日数、人数を正しく入力してください');
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                const response = await fetch('/api/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'API error');
+                }
+
+                const result = await response.json();
+                renderPlan(result.data, requestBody);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('旅行プランの作成に失敗しました: ' + error.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        function getValue(id) {
+            return document.getElementById(id).value.trim();
+        }
+
+        function setLoading(isLoading) {
+            document.getElementById('loading').classList.toggle('show', isLoading);
+            document.getElementById('generateBtn').disabled = isLoading;
+        }
+
+        function renderPlan(days, conditions) {
+            if (!Array.isArray(days) || days.length === 0) {
+                throw new Error('Invalid travel plan format');
+            }
+
+            document.getElementById('emptyState').style.display = 'none';
+
+            const summary = document.getElementById('planSummary');
+            summary.style.display = 'block';
+            summary.textContent = `${conditions.origin}発 ${conditions.destination} ${conditions.days}日間 / ${conditions.people}人 / ${conditions.budget} / ${conditions.style}`;
+
+            const result = document.getElementById('planResult');
+            result.innerHTML = '';
+
+            days.forEach(day => {
+                const card = document.createElement('article');
+                card.className = 'day-card';
+
+                card.innerHTML = `
+                    <h3>${escapeHtml(`${day.day || ''}日目 ${day.theme || ''}`.trim())}</h3>
+                    <div class="timeline">
+                        ${timelineItem('朝', day.morning)}
+                        ${timelineItem('昼', day.afternoon)}
+                        ${timelineItem('夕方', day.evening)}
+                        ${timelineItem('夜', day.night)}
+                    </div>
+                    <div class="meta-grid">
+                        <div class="meta-box"><strong>移動</strong>${escapeHtml(day.transport || '現地で確認')}</div>
+                        <div class="meta-box"><strong>予算目安</strong>${escapeHtml(day.budgetHint || '条件により変動')}</div>
+                    </div>
+                    ${renderNotes(day.notes)}
+                `;
+
+                result.appendChild(card);
+            });
+        }
+
+        function timelineItem(label, text) {
+            return `
+                <div class="timeline-item">
+                    <div class="timeline-label">${label}</div>
+                    <div>${escapeHtml(text || '未定')}</div>
+                </div>
+            `;
+        }
+
+        function renderNotes(notes) {
+            if (!Array.isArray(notes) || notes.length === 0) {
+                return '';
+            }
+
+            const items = notes.map(note => `<li>${escapeHtml(note)}</li>`).join('');
+            return `<ul class="notes">${items}</ul>`;
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>

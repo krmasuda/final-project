@@ -1,0 +1,180 @@
+body.travel-page {
+    background: #f4f7f6;
+    color: #21312f;
+}
+
+.travel-shell {
+    max-width: 1080px;
+}
+
+.travel-header {
+    background: #ffffff;
+    border: 1px solid #dbe4e1;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(28, 44, 40, 0.08);
+}
+
+.travel-header h1 {
+    color: #1f3b35;
+    font-size: 1.8rem;
+}
+
+.travel-workspace {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.planner-panel,
+.plan-panel {
+    background: #ffffff;
+    border: 1px solid #dbe4e1;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(28, 44, 40, 0.08);
+    padding: 24px;
+}
+
+.planner-panel h2,
+.plan-panel h2 {
+    color: #1f3b35;
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+}
+
+.travel-page .form-group {
+    margin-bottom: 16px;
+}
+
+.travel-page .form-group label {
+    color: #314a45;
+}
+
+.travel-page .form-group input,
+.travel-page .form-group select,
+.travel-page .form-group textarea {
+    border: 1px solid #cad8d4;
+    border-radius: 6px;
+    background: #fbfcfc;
+}
+
+.travel-page .form-group input:focus,
+.travel-page .form-group select:focus,
+.travel-page .form-group textarea:focus {
+    border-color: #2f7d6d;
+    box-shadow: 0 0 0 3px rgba(47, 125, 109, 0.12);
+}
+
+.travel-page .btn {
+    width: 100%;
+    background: #2f7d6d;
+    border-radius: 6px;
+}
+
+.travel-page .btn:hover {
+    box-shadow: 0 4px 12px rgba(47, 125, 109, 0.25);
+}
+
+.empty-state {
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #657873;
+    border: 1px dashed #bfd0ca;
+    border-radius: 8px;
+    padding: 24px;
+    background: #fbfcfc;
+}
+
+.plan-summary {
+    display: none;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    background: #eef6f3;
+    border: 1px solid #cfe2dc;
+    border-radius: 8px;
+    color: #24443d;
+    font-weight: 600;
+}
+
+.day-card {
+    border: 1px solid #dbe4e1;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #ffffff;
+}
+
+.day-card h3 {
+    color: #1f3b35;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.timeline {
+    display: grid;
+    gap: 10px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #edf2f0;
+}
+
+.timeline-label {
+    color: #2f7d6d;
+    font-weight: 700;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.meta-box {
+    background: #f6faf8;
+    border: 1px solid #e1ebe7;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.meta-box strong {
+    display: block;
+    color: #314a45;
+    margin-bottom: 4px;
+}
+
+.notes {
+    margin-top: 12px;
+    padding-left: 20px;
+    color: #4a625d;
+}
+
+.travel-page .loading {
+    color: #2f7d6d;
+    border: 1px solid #dbe4e1;
+    box-shadow: 0 6px 18px rgba(28, 44, 40, 0.08);
+}
+
+@media (max-width: 860px) {
+    .travel-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .meta-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
