@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>アプリ一覧</title>
+    <title>AIキャラマッチ診断</title>
     <style>
-        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #333; }
-        h1 { font-size: 1.4rem; }
+        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #302536; background: #fff7f8; }
+        h1 { font-size: 1.6rem; }
         ul { list-style: none; padding: 0; }
-        li { padding: 12px 0; border-bottom: 1px solid #eee; }
-        a { font-size: 1.1rem; text-decoration: none; color: #0366d6; }
+        li { padding: 14px 0; border-bottom: 1px solid #f0d7df; }
+        a { font-size: 1.1rem; text-decoration: none; color: #d94f7a; font-weight: 700; }
     </style>
 </head>
 <body>
-    <h1>アプリ一覧</h1>
+    <h1>AIキャラマッチ診断</h1>
     <ul id="appList"></ul>
 
     <script>
@@ -23,16 +23,18 @@
             const files = await response.json();
 
             const list = document.getElementById('appList');
-            if (files.length === 0) {
+            const visibleFiles = files.filter(name => name === 'quiz.html');
+
+            if (visibleFiles.length === 0) {
                 list.innerHTML = '<li>public/ に .html ファイルがありません。</li>';
                 return;
             }
 
-            files.forEach(name => {
+            visibleFiles.forEach(name => {
                 const li = document.createElement('li');
                 const a = document.createElement('a');
                 a.href = name;
-                a.textContent = name;
+                a.textContent = 'AIキャラマッチ診断を開く';
                 li.appendChild(a);
                 list.appendChild(li);
             });

@@ -1,6 +1,10 @@
-# Generic Web API for LLM Integration
+# AIキャラマッチ診断
 
-A flexible Node.js web API that allows you to create LLM-powered applications by simply editing a Markdown prompt file. No code changes required for different use cases.
+ユーザーの入力内容をAIが分析し、アニメ・ゲーム・ディズニーのジャンルに合うキャラクターを診断するWebアプリです。
+診断結果はブラウザの `localStorage` に保存され、保存済みデータ同士の相性診断にも使えます。
+
+キャラクター画像は、利用許諾のある画像を `public/character-images/` に置き、`public/quiz.html` の `CHARACTER_IMAGE_MAP` にキャラクター名と画像パスを追加すると表示されます。
+画像が未登録のキャラクターは、ジャンル別の仮アバターが表示されます。
 
 ## Features
 
@@ -62,9 +66,9 @@ The model is selected automatically from the `MODELS` map based on `PROVIDER`.
 ### Architecture
 
 ```
-Client (quiz.html) → POST /api/ → server.js → LLM → Response
-                                     ↓
-                              prompt.md (template)
+Client (quiz.html) -> POST /api/ -> server.js -> LLM -> Response
+                                       ↓
+                                prompt.md (template)
 ```
 
 ### Variable Substitution
@@ -110,13 +114,13 @@ Format: JSON array
 
 ## Example Applications
 
-### 1. IT Certification Quiz (Included)
+### 1. AI Character Match (Included)
 
 **Files:**
-- `prompt.md` - Defines IT quiz generation logic
-- `public/quiz.html` - Quiz interface
+- `prompt.md` - Defines character match diagnosis logic
+- `public/quiz.html` - Character match interface
 
-**Usage:** Generate IT certification practice questions
+**Usage:** Analyze the user's profile and show a matching character result
 
 ### 2. Translation App (Example)
 
@@ -174,9 +178,9 @@ generic-webapi/
 ├── package.json       # Dependencies
 ├── .env.example       # Environment variables template
 ├── public/            # Static files
-│   ├── quiz.html     # IT quiz application
+│   ├── quiz.html     # AI character match application
 │   ├── style.css     # Styles
-│   └── quiz.css      # Quiz-specific styles
+│   └── quiz.css      # App-specific styles
 └── README.md         # This file
 ```
 

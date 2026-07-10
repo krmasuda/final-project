@@ -3,93 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Quiz Generator</title>
+    <title>AIキャラマッチ診断</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="quiz.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>ITパスポート対策クイズ</h1>
-        </div>
+    <main class="app-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">AI Character Match</p>
+                <h1>AIキャラマッチ診断</h1>
+                <p class="lead">あなたの好きなことや価値観から、似ているキャラクターをAIが分析します。</p>
+            </div>
+            <div class="hero-badge" aria-hidden="true">
+                <span>Match</span>
+                <strong>AI</strong>
+            </div>
+        </section>
 
-        <div class="quiz-container">
-            <!-- クイズ設定画面 -->
-            <div class="quiz-setup" id="quizSetup">
-                <div class="form-group">
-                    <label for="quizTitle">クイズのタイトル:</label>
-                    <input type="text" id="quizTitle" placeholder="例: ITパスポート対策クイズ" value="ITパスポート対策クイズ">
+        <section class="diagnosis-layout">
+            <form class="diagnosis-form" id="diagnosisForm">
+                <div class="section-heading">
+                    <p>Profile</p>
+                    <h2>あなたのことを教えてください</h2>
                 </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="questionCount">問題数:</label>
-                        <input type="number" id="questionCount" min="1" max="20" value="5">
+
+                <div class="form-grid">
+                    <label class="field">
+                        <span>名前</span>
+                        <input type="text" id="userName" name="userName" placeholder="例: さくら" required>
+                    </label>
+
+                    <label class="field">
+                        <span>ジャンル</span>
+                        <select id="genre" name="genre" required>
+                            <option value="アニメ">アニメ</option>
+                            <option value="ゲーム">ゲーム</option>
+                            <option value="ディズニー">ディズニー</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>趣味</span>
+                        <input type="text" id="hobby" name="hobby" placeholder="例: 絵を描く、音楽を聴く" required>
+                    </label>
+
+                    <label class="field">
+                        <span>好きな色</span>
+                        <input type="text" id="favoriteColor" name="favoriteColor" placeholder="例: ピンク、空色" required>
+                    </label>
+
+                    <label class="field field-wide">
+                        <span>好きなこと</span>
+                        <textarea id="likes" name="likes" placeholder="例: 友達と話すこと、新しい場所に行くこと" required></textarea>
+                    </label>
+
+                    <label class="field field-wide">
+                        <span>性格</span>
+                        <textarea id="personality" name="personality" placeholder="例: 明るい、少し慎重、負けず嫌い" required></textarea>
+                    </label>
+
+                    <label class="field field-wide">
+                        <span>休日の過ごし方</span>
+                        <textarea id="holiday" name="holiday" placeholder="例: カフェでゆっくりする、ゲームをする" required></textarea>
+                    </label>
+
+                    <label class="field field-wide">
+                        <span>価値観</span>
+                        <textarea id="values" name="values" placeholder="例: 仲間を大切にしたい、自分らしくいたい" required></textarea>
+                    </label>
+                </div>
+
+                <button class="primary-button" type="submit" id="submitButton">診断する</button>
+                <p class="form-note" id="statusText">入力内容をもとに、ジャンルに合うキャラクターを選びます。</p>
+            </form>
+
+            <aside class="result-panel" id="emptyState">
+                <div class="placeholder-image small">
+                    <span>?</span>
+                </div>
+                <h2>診断結果がここに表示されます</h2>
+                <p>キャラクター画像はあとから追加できるよう、結果画面にプレースホルダーを用意しています。</p>
+            </aside>
+
+            <section class="result-panel result-panel-full" id="resultPanel" hidden>
+                <div class="result-header">
+                    <div class="placeholder-image" id="characterImage">
+                        <span>Image</span>
                     </div>
-                    
-                    <div class="form-group">
-                        <button class="btn" onclick="generateQuiz()">クイズを生成</button>
+                    <div>
+                        <p class="result-label" id="resultGenre"></p>
+                        <h2 id="characterName"></h2>
+                        <p class="work-title" id="workTitle"></p>
                     </div>
                 </div>
+
+                <div class="result-grid">
+                    <article class="result-card">
+                        <h3>似ている理由</h3>
+                        <p id="reason"></p>
+                    </article>
+                    <article class="result-card">
+                        <h3>性格分析</h3>
+                        <p id="personalityAnalysis"></p>
+                    </article>
+                    <article class="result-card">
+                        <h3>おすすめポイント</h3>
+                        <p id="recommendation"></p>
+                    </article>
+                    <article class="result-card">
+                        <h3>作品紹介</h3>
+                        <p id="workIntroduction"></p>
+                    </article>
+                    <article class="result-card match-card">
+                        <h3>相性が良いキャラクター</h3>
+                        <p class="match-name" id="compatibleCharacter"></p>
+                        <p id="compatibilityReason"></p>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <section class="saved-section">
+            <div class="saved-panel">
+                <div class="section-heading">
+                    <p>Saved Data</p>
+                    <h2>保存された診断データ</h2>
+                </div>
+                <div class="saved-list" id="savedList"></div>
             </div>
 
-            <!-- クイズ実行画面 -->
-            <div class="quiz-playing" id="quizPlaying">
-                <div class="quiz-progress" id="quizProgress"></div>
-                <h2 id="quizTitleDisplay"></h2>
-                
-                <div class="question" id="currentQuestion"></div>
-                
-                <ul class="selections" id="selections"></ul>
-                
-                <div class="answer-feedback" id="answerFeedback"></div>
-                
-                <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">次の問題</button>
-                <button class="btn" id="finishBtn" onclick="showResults()" style="display: none;">結果を見る</button>
+            <div class="saved-panel">
+                <div class="section-heading">
+                    <p>Compatibility</p>
+                    <h2>保存データ同士の相性診断</h2>
+                </div>
+                <form class="compatibility-form" id="compatibilityForm">
+                    <label class="field">
+                        <span>1人目の名前</span>
+                        <input type="text" id="firstName" list="savedNameOptions" placeholder="保存済みの名前を入力" required>
+                    </label>
+                    <label class="field">
+                        <span>2人目の名前</span>
+                        <input type="text" id="secondName" list="savedNameOptions" placeholder="保存済みの名前を入力" required>
+                    </label>
+                    <datalist id="savedNameOptions"></datalist>
+                    <button class="secondary-button" type="submit">相性を診断する</button>
+                </form>
+                <div class="compatibility-result" id="compatibilityResult">
+                    保存済みの名前を2つ入力すると、相性診断が表示されます。
+                </div>
             </div>
-
-            <!-- 結果画面 -->
-            <div class="quiz-results" id="quizResults">
-                <h2>クイズ結果</h2>
-                <div class="score" id="finalScore"></div>
-                <button class="btn" onclick="restartQuiz()">新しいクイズを作成</button>
-            </div>
-        </div>
-
-        <div class="status" id="status">Ready</div>
-        <div class="loading" id="loading">クイズを生成中...</div>
-    </div>
+        </section>
+    </main>
 
     <script>
-        let quizData = [];
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let selectedAnswer = null;
-        let hasAnswered = false;
+        const STORAGE_KEY = 'aiCharacterMatchRecords';
+        const CHARACTER_IMAGE_MAP = {
+            // 例: 'キャラクター名': 'character-images/character-name.png'
+            // 権利的に利用できる画像だけを public/character-images/ に置いて追加してください。
+        };
+        const form = document.getElementById('diagnosisForm');
+        const submitButton = document.getElementById('submitButton');
+        const statusText = document.getElementById('statusText');
+        const emptyState = document.getElementById('emptyState');
+        const resultPanel = document.getElementById('resultPanel');
+        const savedList = document.getElementById('savedList');
+        const savedNameOptions = document.getElementById('savedNameOptions');
+        const compatibilityForm = document.getElementById('compatibilityForm');
+        const compatibilityResult = document.getElementById('compatibilityResult');
 
-        // 初期化
-        document.addEventListener('DOMContentLoaded', function() {
-            updateStatus();
-        });
+        document.addEventListener('DOMContentLoaded', renderSavedRecords);
 
-        // ステータス更新
-        function updateStatus() {
-            const statusEl = document.getElementById('status');
-            statusEl.textContent = 'Ready to generate ITパスポート quiz';
-            statusEl.style.color = '#28a745';
-        }
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
 
-        // クイズ生成
-        async function generateQuiz() {
-            const title = document.getElementById('quizTitle').value.trim();
-            const count = parseInt(document.getElementById('questionCount').value);
+            const payload = {
+                title: 'AIキャラマッチ診断',
+                app: 'quiz',
+                userName: getValue('userName'),
+                genre: getValue('genre'),
+                hobby: getValue('hobby'),
+                likes: getValue('likes'),
+                personality: getValue('personality'),
+                holiday: getValue('holiday'),
+                favoriteColor: getValue('favoriteColor'),
+                values: getValue('values')
+            };
 
-            if (!title || count < 1) {
-                alert('すべての項目を正しく入力してください');
-                return;
-            }
-
-            document.getElementById('loading').classList.add('show');
+            setLoading(true);
 
             try {
                 const response = await fetch('/api/', {
@@ -97,142 +199,287 @@
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({
-                        title: title,
-                        count: count
-                    })
+                    body: JSON.stringify(payload)
                 });
 
                 if (!response.ok) {
                     const error = await response.json();
-                    throw new Error(error.error || 'API error');
+                    throw new Error(error.error || '診断に失敗しました');
                 }
 
-                const data = await response.json();
-                quizData = data.data;
+                const body = await response.json();
+                const result = Array.isArray(body.data) ? body.data[0] : null;
 
-                if (!Array.isArray(quizData) || quizData.length === 0) {
-                    throw new Error('Invalid quiz data format');
+                if (!result) {
+                    throw new Error('診断結果の形式が正しくありません');
                 }
 
-                currentQuestionIndex = 0;
-                score = 0;
-                document.getElementById('quizTitleDisplay').textContent = data.title;
-                startQuiz();
-                
+                renderResult(result, payload.genre);
+                saveRecord(payload, result);
+                renderSavedRecords();
+                statusText.textContent = '診断が完了しました。';
             } catch (error) {
-                console.error('Error:', error);
-                alert('クイズの生成に失敗しました: ' + error.message);
+                console.error(error);
+                statusText.textContent = '診断に失敗しました。時間をおいてもう一度試してください。';
+                alert(error.message);
             } finally {
-                document.getElementById('loading').classList.remove('show');
+                setLoading(false);
             }
+        });
+
+        function getValue(id) {
+            return document.getElementById(id).value.trim();
         }
 
-        // クイズ開始
-        function startQuiz() {
-            document.getElementById('quizSetup').style.display = 'none';
-            document.getElementById('quizPlaying').style.display = 'block';
-            document.getElementById('quizResults').style.display = 'none';
-            showQuestion();
+        function setLoading(isLoading) {
+            submitButton.disabled = isLoading;
+            submitButton.textContent = isLoading ? '診断中...' : '診断する';
+            statusText.textContent = isLoading ? 'AIが入力内容を分析しています。' : statusText.textContent;
         }
 
-        // 問題表示
-        function showQuestion() {
-            if (currentQuestionIndex >= quizData.length) {
-                showResults();
+        function renderResult(result, genre) {
+            const characterName = result.characterName || 'キャラクター名';
+            document.getElementById('resultGenre').textContent = `${genre}ジャンルの診断結果`;
+            document.getElementById('characterName').textContent = characterName;
+            document.getElementById('workTitle').textContent = result.workTitle || '登場作品';
+            document.getElementById('reason').textContent = result.reason || '';
+            document.getElementById('personalityAnalysis').textContent = result.personalityAnalysis || '';
+            document.getElementById('recommendation').textContent = result.recommendation || '';
+            document.getElementById('workIntroduction').textContent = result.workIntroduction || '';
+            document.getElementById('compatibleCharacter').textContent = result.compatibleCharacter || '';
+            document.getElementById('compatibilityReason').textContent = result.compatibilityReason || '';
+            renderCharacterImage(document.getElementById('characterImage'), characterName, genre);
+
+            emptyState.hidden = true;
+            resultPanel.hidden = false;
+            resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        compatibilityForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const first = findRecordByName(getValue('firstName'));
+            const second = findRecordByName(getValue('secondName'));
+
+            if (!first || !second) {
+                compatibilityResult.className = 'compatibility-result warning';
+                compatibilityResult.textContent = '入力された名前の診断データが見つかりません。保存済みの名前を入力してください。';
                 return;
             }
 
-            const question = quizData[currentQuestionIndex];
-            hasAnswered = false;
-            selectedAnswer = null;
-
-            document.getElementById('quizProgress').textContent = 
-                `問題 ${currentQuestionIndex + 1} / ${quizData.length}`;
-            
-            document.getElementById('currentQuestion').textContent = question.question;
-            
-            const selectionsEl = document.getElementById('selections');
-            selectionsEl.innerHTML = '';
-            
-            question.selections.forEach((selection, index) => {
-                const li = document.createElement('li');
-                li.className = 'selection-item';
-                li.textContent = selection;
-                li.onclick = () => selectAnswer(index);
-                selectionsEl.appendChild(li);
-            });
-
-            document.getElementById('answerFeedback').style.display = 'none';
-            document.getElementById('nextBtn').style.display = 'none';
-            document.getElementById('finishBtn').style.display = 'none';
-        }
-
-        // 答え選択
-        function selectAnswer(index) {
-            if (hasAnswered) return;
-
-            selectedAnswer = index;
-            hasAnswered = true;
-
-            const question = quizData[currentQuestionIndex];
-            const correctAnswer = question.answer;
-            const isCorrect = selectedAnswer === correctAnswer;
-
-            if (isCorrect) {
-                score++;
+            if (first.id === second.id) {
+                compatibilityResult.className = 'compatibility-result warning';
+                compatibilityResult.textContent = '別々の保存データを2つ選んでください。';
+                return;
             }
 
-            const selectionItems = document.querySelectorAll('.selection-item');
-            selectionItems.forEach((item, i) => {
-                item.onclick = null;
-                if (i === correctAnswer) {
-                    item.classList.add('correct');
-                } else if (i === selectedAnswer && !isCorrect) {
-                    item.classList.add('incorrect');
+            const compatibility = diagnoseCompatibility(first, second);
+            compatibilityResult.className = 'compatibility-result active';
+            compatibilityResult.innerHTML = `
+                <div class="compatibility-score"><strong>${compatibility.score}</strong><span>%</span></div>
+                <div>
+                    <h3>${escapeHtml(first.input.userName)}さん × ${escapeHtml(second.input.userName)}さん</h3>
+                    <p>${escapeHtml(compatibility.summary)}</p>
+                    <p>${escapeHtml(compatibility.reason)}</p>
+                </div>
+            `;
+        });
+
+        function saveRecord(input, result) {
+            const records = getSavedRecords();
+            const record = {
+                id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                savedAt: new Date().toISOString(),
+                input,
+                result
+            };
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([record, ...records].slice(0, 20)));
+        }
+
+        function getSavedRecords() {
+            try {
+                const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                return Array.isArray(records) ? records : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function renderSavedRecords() {
+            const records = getSavedRecords();
+            savedNameOptions.innerHTML = '';
+
+            const latestByName = new Map();
+            records.forEach((record) => {
+                const name = normalizeName(record.input.userName);
+                if (name && !latestByName.has(name)) {
+                    latestByName.set(name, record);
                 }
             });
 
-            const feedback = document.getElementById('answerFeedback');
-            feedback.style.display = 'block';
-            if (isCorrect) {
-                feedback.className = 'answer-feedback correct';
-                feedback.textContent = '正解！';
-            } else {
-                feedback.className = 'answer-feedback incorrect';
-                feedback.textContent = `不正解。正解は「${question.selections[correctAnswer]}」です。`;
+            latestByName.forEach((record) => {
+                const option = document.createElement('option');
+                option.value = record.input.userName;
+                savedNameOptions.appendChild(option);
+            });
+
+            if (records.length === 0) {
+                savedList.innerHTML = '<p class="empty-history">まだ保存された診断データはありません。</p>';
+                return;
             }
 
-            if (currentQuestionIndex < quizData.length - 1) {
-                document.getElementById('nextBtn').style.display = 'inline-block';
-            } else {
-                document.getElementById('finishBtn').style.display = 'inline-block';
+            savedList.innerHTML = records.map((record) => {
+                const savedDate = new Date(record.savedAt).toLocaleString('ja-JP');
+                const characterName = record.result.characterName || 'キャラクター名未設定';
+                const imageMarkup = getCharacterImageMarkup(characterName, record.input.genre, 'thumbnail');
+                return `
+                    <article class="saved-card">
+                        ${imageMarkup}
+                        <div>
+                            <p class="saved-meta">${escapeHtml(record.input.genre)} / ${escapeHtml(savedDate)}</p>
+                            <h3>${escapeHtml(record.input.userName)}</h3>
+                            <p>${escapeHtml(characterName)}（${escapeHtml(record.result.workTitle || '作品名未設定')}）</p>
+                        </div>
+                        <dl>
+                            <div><dt>趣味</dt><dd>${escapeHtml(record.input.hobby)}</dd></div>
+                            <div><dt>価値観</dt><dd>${escapeHtml(record.input.values)}</dd></div>
+                        </dl>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderCharacterImage(target, characterName, genre) {
+            target.className = 'character-visual';
+            target.innerHTML = getCharacterImageMarkup(characterName, genre, 'large');
+        }
+
+        function getCharacterImageMarkup(characterName, genre, size) {
+            const imageSrc = findCharacterImage(characterName);
+            const label = escapeHtml(characterName);
+
+            if (imageSrc) {
+                return `
+                    <figure class="character-image ${size}">
+                        <img src="${escapeHtml(imageSrc)}" alt="${label}の画像">
+                    </figure>
+                `;
             }
+
+            return `
+                <div class="character-avatar ${size} ${getGenreClass(genre)}" aria-label="${label}の画像プレースホルダー">
+                    <span>${escapeHtml(getCharacterInitial(characterName))}</span>
+                </div>
+            `;
         }
 
-        // 次の問題
-        function nextQuestion() {
-            currentQuestionIndex++;
-            showQuestion();
+        function findCharacterImage(characterName) {
+            const directMatch = CHARACTER_IMAGE_MAP[characterName];
+            if (directMatch) {
+                return directMatch;
+            }
+
+            const normalizedTarget = normalizeName(characterName);
+            const matchedKey = Object.keys(CHARACTER_IMAGE_MAP).find((name) => {
+                return normalizeName(name) === normalizedTarget;
+            });
+
+            return matchedKey ? CHARACTER_IMAGE_MAP[matchedKey] : '';
         }
 
-        // 結果表示
-        function showResults() {
-            document.getElementById('quizPlaying').style.display = 'none';
-            document.getElementById('quizResults').style.display = 'block';
-            
-            const percentage = Math.round((score / quizData.length) * 100);
-            document.getElementById('finalScore').textContent = 
-                `${score} / ${quizData.length} 問正解 (${percentage}%)`;
+        function getCharacterInitial(characterName) {
+            return Array.from(String(characterName || '?').trim())[0] || '?';
         }
 
-        // クイズリスタート
-        function restartQuiz() {
-            document.getElementById('quizResults').style.display = 'none';
-            document.getElementById('quizSetup').style.display = 'block';
-            quizData = [];
-            currentQuestionIndex = 0;
-            score = 0;
+        function getGenreClass(genre) {
+            if (genre === 'ゲーム') {
+                return 'game';
+            }
+
+            if (genre === 'ディズニー') {
+                return 'disney';
+            }
+
+            return 'anime';
+        }
+
+        function findRecordByName(name) {
+            const target = normalizeName(name);
+            return getSavedRecords().find((record) => normalizeName(record.input.userName) === target);
+        }
+
+        function normalizeName(name) {
+            return String(name || '').trim().toLowerCase();
+        }
+
+        function diagnoseCompatibility(first, second) {
+            const firstText = profileText(first);
+            const secondText = profileText(second);
+            const sharedWords = getSharedWords(firstText, secondText);
+            const sameGenre = first.input.genre === second.input.genre;
+            const sameColor = normalizeName(first.input.favoriteColor) === normalizeName(second.input.favoriteColor);
+            const score = Math.min(98, 48 + (sameGenre ? 15 : 6) + Math.min(sharedWords.length * 5, 25) + (sameColor ? 10 : 4));
+
+            const summary = score >= 85
+                ? 'かなり相性が良い組み合わせです。'
+                : score >= 70
+                    ? '自然に仲良くなりやすい組み合わせです。'
+                    : '違いを楽しむことで相性が伸びる組み合わせです。';
+
+            const sharedText = sharedWords.length > 0
+                ? `共通点として「${sharedWords.slice(0, 3).join('、')}」があり、会話や過ごし方の接点を作りやすいです。`
+                : '入力内容には大きな共通語は少ないですが、違う視点を持ち寄れる関係です。';
+
+            const genreText = sameGenre
+                ? `どちらも${first.input.genre}ジャンルで診断されているため、好きな世界観を共有しやすいです。`
+                : `診断ジャンルが違うため、お互いの好きな作品やキャラクターを紹介し合う楽しさがあります。`;
+
+            return {
+                score,
+                summary,
+                reason: `${genreText}${sharedText}`
+            };
+        }
+
+        function profileText(record) {
+            return [
+                record.input.hobby,
+                record.input.likes,
+                record.input.personality,
+                record.input.holiday,
+                record.input.favoriteColor,
+                record.input.values,
+                record.result.characterName,
+                record.result.compatibleCharacter
+            ].join(' ');
+        }
+
+        function getSharedWords(firstText, secondText) {
+            const firstWords = new Set(tokenize(firstText));
+            return tokenize(secondText).filter((word, index, words) => {
+                return firstWords.has(word) && words.indexOf(word) === index;
+            });
+        }
+
+        function tokenize(text) {
+            return String(text || '')
+                .toLowerCase()
+                .split(/[\s、。,.・/／｜|（）()「」『』\[\]【】]+/)
+                .map((word) => word.trim())
+                .filter((word) => word.length >= 2);
+        }
+
+        function escapeHtml(value) {
+            return String(value || '').replace(/[&<>"']/g, (character) => {
+                const entities = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                };
+                return entities[character];
+            });
         }
     </script>
 </body>
